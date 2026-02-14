@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "8545031f-c94d-4224-a82d-af3bb0617507",
+      "agentId": "clawdbot-1",
+      "name": "health-check-monitor",
+      "enabled": true,
+      "createdAtMs": 1770855450215,
+      "updatedAtMs": 1771053544794,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 900000
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "HEALTH CHECK: Monitor agent status, task progress, and communication - Verify all systems operational"
+      },
+      "state": {
+        "nextRunAtMs": 1771054444820,
+        "lastRunAtMs": 1771053544794,
+        "lastStatus": "ok",
+        "lastDurationMs": 26
+      }
+    },
+    {
+      "id": "c4527b4a-5bbb-42f7-9c50-04cb960518fa",
+      "agentId": "clawdbot-1",
+      "name": "task-progress-monitor",
+      "enabled": true,
+      "createdAtMs": 1770855454702,
+      "updatedAtMs": 1771053544905,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 900000
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "TASK MONITOR: Check all agents are working on assigned tasks properly - Verify task progress and completion rates"
+      },
+      "state": {
+        "nextRunAtMs": 1771054444906,
+        "lastRunAtMs": 1771053544905,
+        "lastStatus": "ok",
+        "lastDurationMs": 1
+      }
+    },
+    {
+      "id": "cf092896-118d-4574-9953-4cb66352e95b",
+      "agentId": "clawdbot-1",
+      "name": "communication-check",
+      "enabled": true,
+      "createdAtMs": 1770855458826,
+      "updatedAtMs": 1771053544923,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 900000
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "COMMUNICATION CHECK: Verify all agents responding within time limits - Check meeting mode activation and response protocols"
+      },
+      "state": {
+        "nextRunAtMs": 1771054444924,
+        "lastRunAtMs": 1771053544923,
+        "lastStatus": "ok",
+        "lastDurationMs": 1
+      }
+    },
+    {
+      "id": "6d53a54a-3c7e-4f83-b04d-5a990ed6b313",
+      "agentId": "clawdbot-1",
+      "name": "ceo-communication-monitor",
+      "enabled": true,
+      "createdAtMs": 1770856645681,
+      "updatedAtMs": 1771054146188,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 300000
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "CEO COMMUNICATION MONITOR: Check all agent response times, verify CEO messages answered within 5 minutes, track communication quality"
+      },
+      "state": {
+        "nextRunAtMs": 1771054446204,
+        "lastRunAtMs": 1771054146188,
+        "lastStatus": "ok",
+        "lastDurationMs": 16
+      }
+    },
+    {
+      "id": "da74b4ac-4e0e-4bee-a458-0e35b08ae1b6",
+      "agentId": "clawdbot-1",
+      "name": "meeting-mode-health-check",
+      "enabled": true,
+      "createdAtMs": 1770856650352,
+      "updatedAtMs": 1771054145552,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 600000
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "MEETING MODE CHECK: Test meeting mode activation for all agents, verify < 1 minute response time"
+      },
+      "state": {
+        "nextRunAtMs": 1771054745567,
+        "lastRunAtMs": 1771054145552,
+        "lastStatus": "ok",
+        "lastDurationMs": 15
+      }
+    },
+    {
+      "id": "4441054a-7136-4164-99e3-85aa6024714f",
+      "agentId": "clawdbot-1",
+      "name": "agent-availability-monitor",
+      "enabled": true,
+      "createdAtMs": 1770856654966,
+      "updatedAtMs": 1771054268530,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 180000
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "AGENT AVAILABILITY MONITOR: Check all agents online, verify gateway connection, monitor response times"
+      },
+      "state": {
+        "nextRunAtMs": 1771054448676,
+        "lastRunAtMs": 1771054268530,
+        "lastStatus": "ok",
+        "lastDurationMs": 137
+      }
+    },
+    {
+      "id": "e487e0e5-a486-44e5-884f-6b2389d33b79",
+      "agentId": "clawdbot-1",
+      "name": "emergency-communication-test",
+      "enabled": true,
+      "createdAtMs": 1770856660676,
+      "updatedAtMs": 1771053545019,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 900000
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "EMERGENCY TEST: Verify all agents can respond within 30 seconds to emergency alerts"
+      },
+      "state": {
+        "nextRunAtMs": 1771054445031,
+        "lastRunAtMs": 1771053545019,
+        "lastStatus": "ok",
+        "lastDurationMs": 12
+      }
+    },
+    {
+      "id": "9e9e92ec-ac7e-4ac5-baa7-5fd1aeb94ac3",
+      "agentId": "clawdbot-1",
+      "name": "system-integration-test",
+      "enabled": true,
+      "createdAtMs": 1770856665019,
+      "updatedAtMs": 1771053544626,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 1800000
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "SYSTEM INTEGRATION TEST: Test all communication channels, verify agent-to-agent communication, validate CEO command system"
+      },
+      "state": {
+        "nextRunAtMs": 1771055344627,
+        "lastRunAtMs": 1771053544626,
+        "lastStatus": "ok",
+        "lastDurationMs": 1
+      }
+    },
+    {
+      "id": "95b64644-a12a-4328-ac0c-a2a04acf9711",
+      "agentId": "clawdbot-1",
+      "name": "communication-quality-report",
+      "enabled": true,
+      "createdAtMs": 1770856670690,
+      "updatedAtMs": 1771053544549,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 3600000
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "COMMUNICATION QUALITY REPORT: Generate hourly report for CEO showing response times, agent availability, communication success rate, any issues detected"
+      },
+      "state": {
+        "nextRunAtMs": 1771057144576,
+        "lastRunAtMs": 1771053544549,
+        "lastStatus": "ok",
+        "lastDurationMs": 27
+      }
+    },
+    {
+      "id": "e9cfdc5d-a663-47fe-a8bf-b58ed2152ccf",
+      "agentId": "clawdbot-1",
+      "name": "daily-team-sync",
+      "enabled": true,
+      "createdAtMs": 1770996985295,
+      "updatedAtMs": 1771002000664,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1-5",
+        "tz": "America/Los_Angeles"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "📋 DAILY TEAM SYNC: Team, let's start our daily sync. Please share your current status and any blockers. Aric (DevOps), please report on infrastructure. Devin (Developer), what features are you working on? Alex (QA), any testing updates? Ben (CTO), any strategic decisions?"
+      },
+      "state": {
+        "nextRunAtMs": 1771261200000,
+        "lastRunAtMs": 1771002000664,
+        "lastStatus": "ok",
+        "lastDurationMs": 274
+      }
+    }
+  ]
+}

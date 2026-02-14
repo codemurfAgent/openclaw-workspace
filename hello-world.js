@@ -1,0 +1,1 @@
+console.log('Hello, World! I am running on GLM-4.6 model with 128K context.');

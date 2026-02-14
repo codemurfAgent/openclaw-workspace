@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "url-shortener/src/index.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "ai-chatbot-widget/package.json",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/url-shortener/(.*)",
+      "dest": "/url-shortener/$1"
+    },
+    {
+      "src": "/ai-chatbot-widget/(.*)",
+      "dest": "/ai-chatbot-widget/$1"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  }
+}

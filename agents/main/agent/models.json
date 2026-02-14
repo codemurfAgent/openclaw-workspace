@@ -1,0 +1,86 @@
+{
+  "providers": {
+    "openai": {
+      "baseUrl": "https://api.z.ai/api/coding/paas/v4",
+      "apiKey": "c83ff4924c36424bb507431e63640fc1.A1piew9xWOGxOK8R",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "glm-4.7",
+          "name": "GLM 4.7",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 203000,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "glm-4.6",
+          "name": "GLM 4.6",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 200000,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "glm-4.5",
+          "name": "GLM 4.5",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 131000,
+          "maxTokens": 4096,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    },
+    "github-copilot": {
+      "baseUrl": "https://api.individual.githubcopilot.com",
+      "models": []
+    },
+    "ollama": {
+      "baseUrl": "http://host.docker.internal:11434/v1",
+      "apiKey": "ollama",
+      "models": [
+        {
+          "id": "moondream:latest",
+          "name": "Moondream Vision",
+          "reasoning": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 8192,
+          "maxTokens": 4096,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
+  }
+}

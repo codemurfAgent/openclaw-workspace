@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "name": "customer-support-chatbot",
+  "builds": [
+    {
+      "src": "index.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/chat",
+      "dest": "index.js"
+    },
+    {
+      "src": "/api/conversation/(.*)",
+      "dest": "index.js"
+    },
+    {
+      "src": "/api/satisfaction",
+      "dest": "index.js"
+    },
+    {
+      "src": "/api/analytics",
+      "dest": "index.js"
+    },
+    {
+      "src": "/health",
+      "dest": "index.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "index.js"
+    }
+  ],
+  "functions": {
+    "index.js": {
+      "maxDuration": 10
+    }
+  },
+  "env": {
+    "NODE_ENV": "production"
+  },
+  "build": {
+    "env": {
+      "NODE_ENV": "production"
+    }
+  }
+}

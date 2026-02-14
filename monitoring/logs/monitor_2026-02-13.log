@@ -1,0 +1,6 @@
+2026-02-13T03:21:25.973221 [INFO] === Starting Health Checks ===
+2026-02-13T03:21:25.980033 [ERROR] ✗ Vercel check exception: [Errno 13] Permission denied: 'vercel'
+2026-02-13T03:21:27.643598 [INFO] ✓ GitHub: All CI runs passing (5 checked)
+2026-02-13T03:21:27.956388 [INFO] ✓ Endpoint https://docs.openclaw.ai: 200
+2026-02-13T03:21:28.782541 [INFO] ✓ Endpoint https://github.com/openclaw/openclaw: 200
+2026-02-13T03:21:28.789040 [ERROR] === Health check completed with errors ===

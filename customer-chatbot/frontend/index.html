@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Customer Support Chatbot Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .demo-info {
+            background: #e8f4fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .widget-container {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            height: 400px;
+            margin: 20px 0;
+        }
+        .pricing {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .pricing h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        .button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI Customer Support Chatbot</h1>
+            <p>Live demo of our intelligent customer support widget</p>
+        </div>
+
+        <div class="demo-info">
+            <strong>💡 Demo Instructions:</strong><br>
+            • Type any customer support question below<br>
+            • Widget responds instantly with AI assistance<br>
+            • Try questions about products, shipping, returns, etc.<br>
+            • All conversations are tracked and analyzed
+        </div>
+
+        <div class="widget-container">
+            <!-- Chat widget will be loaded here -->
+            <div id="chat-widget"></div>
+        </div>
+
+        <div class="pricing">
+            <h3>💰 Pricing Plans</h3>
+            <p>
+                <strong>Basic:</strong> $29/month - 3 customers<br>
+                <strong>Pro:</strong> $49/month - 1 customer<br>
+                <strong>Enterprise:</strong> $99/month - 1 customer
+            </p>
+            <button class="button" onclick="window.location.href='/pricing.html'">
+                View Full Pricing & Sign Up
+            </button>
+        </div>
+    </div>
+
+    <script src="chat-widget.js"></script>
+    <script>
+        // Initialize the chat widget
+        CustomerSupportChatbot.init({
+            container: '#chat-widget',
+            apiUrl: 'https://customer-support-chatbot-api.onrender.com', // Will be updated after backend deployment
+            theme: {
+                primaryColor: '#007bff',
+                backgroundColor: '#ffffff',
+                textColor: '#333333'
+            },
+            placeholder: 'How can I help you today?',
+            title: 'Customer Support'
+        });
+    </script>
+</body>
+</html>

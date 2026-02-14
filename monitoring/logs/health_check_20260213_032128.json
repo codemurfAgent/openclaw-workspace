@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-02-13T03:21:25.977431",
+  "checks": {
+    "vercel": {
+      "status": "error",
+      "message": "[Errno 13] Permission denied: 'vercel'"
+    },
+    "github": {
+      "status": "ok",
+      "runs": [
+        {
+          "conclusion": "",
+          "createdAt": "2026-02-13T03:21:28Z",
+          "databaseId": 21973373869,
+          "status": "queued"
+        },
+        {
+          "conclusion": "",
+          "createdAt": "2026-02-13T03:21:28Z",
+          "databaseId": 21973373861,
+          "status": "queued"
+        },
+        {
+          "conclusion": "",
+          "createdAt": "2026-02-13T03:21:28Z",
+          "databaseId": 21973373846,
+          "status": "queued"
+        },
+        {
+          "conclusion": "",
+          "createdAt": "2026-02-13T03:21:28Z",
+          "databaseId": 21973373837,
+          "status": "queued"
+        },
+        {
+          "conclusion": "",
+          "createdAt": "2026-02-13T03:21:26Z",
+          "databaseId": 21973373378,
+          "status": "queued"
+        }
+      ]
+    },
+    "endpoints": {
+      "https://docs.openclaw.ai": {
+        "status": "ok",
+        "code": 200
+      },
+      "https://github.com/openclaw/openclaw": {
+        "status": "ok",
+        "code": 200
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-02-13T03:21:44.777635",
+  "source_file": "/home/node/.openclaw/workspace/monitoring/logs/health_check_20260213_032128.json",
+  "issues": [
+    {
+      "category": "deployment",
+      "severity": "P2",
+      "root_cause": [
+        "No deployment data available"
+      ],
+      "recommended_action": [
+        "Check Vercel CLI authentication: vercel whoami"
+      ]
+    },
+    {
+      "category": "ci_cd",
+      "severity": "P3",
+      "root_cause": [
+        "No CI/CD failures detected"
+      ],
+      "recommended_action": []
+    },
+    {
+      "category": "endpoint",
+      "severity": "P3",
+      "root_cause": [
+        "Endpoint healthy"
+      ],
+      "recommended_action": []
+    },
+    {
+      "category": "endpoint",
+      "severity": "P3",
+      "root_cause": [
+        "Endpoint healthy"
+      ],
+      "recommended_action": []
+    }
+  ],
+  "overall_severity": "P2"
+}

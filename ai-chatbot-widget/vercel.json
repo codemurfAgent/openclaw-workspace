@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "name": "ai-chatbot-widget",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ],
+  "env": {
+    "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY": "@stripe_publishable_key",
+    "NEXT_PUBLIC_OPENAI_API_KEY": "@openai_api_key"
+  }
+}

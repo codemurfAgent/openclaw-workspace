@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard - Dark Mode Palette</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="analytics-dashboard-dark-theme.css">
+</head>
+<body class="bg-background text-foreground font-sans min-h-screen p-8">
+  
+  <div class="max-w-7xl mx-auto">
+    
+    <!-- Header -->
+    <header class="mb-8">
+      <h1 class="font-display text-4xl font-bold mb-2">Analytics Dashboard</h1>
+      <p class="text-foreground-muted">Dark Mode Color Palette Preview</p>
+    </header>
+
+    <!-- Metric Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="metric-card">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <p class="text-foreground-muted text-sm font-medium uppercase tracking-wider">Revenue</p>
+            <p class="text-3xl font-bold mt-1">$84,254</p>
+          </div>
+          <span class="badge badge-success">+12.5%</span>
+        </div>
+        <div class="text-foreground-subtle text-sm">vs last month</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <p class="text-foreground-muted text-sm font-medium uppercase tracking-wider">Users</p>
+            <p class="text-3xl font-bold mt-1">12,847</p>
+          </div>
+          <span class="badge badge-success">+8.2%</span>
+        </div>
+        <div class="text-foreground-subtle text-sm">vs last month</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <p class="text-foreground-muted text-sm font-medium uppercase tracking-wider">Bounce Rate</p>
+            <p class="text-3xl font-bold mt-1">24.8%</p>
+          </div>
+          <span class="badge badge-warning">+2.1%</span>
+        </div>
+        <div class="text-foreground-subtle text-sm">vs last month</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <p class="text-foreground-muted text-sm font-medium uppercase tracking-wider">Conversion</p>
+            <p class="text-3xl font-bold mt-1">3.2%</p>
+          </div>
+          <span class="badge badge-error">-0.8%</span>
+        </div>
+        <div class="text-foreground-subtle text-sm">vs last month</div>
+      </div>
+    </section>
+
+    <!-- Chart Colors Display -->
+    <section class="card mb-8">
+      <h2 class="font-display text-xl font-semibold mb-6">Chart Color Palette</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="text-center">
+          <div class="w-full h-16 rounded-lg mb-2" style="background: oklch(0.65 0.25 278)"></div>
+          <p class="text-xs font-mono text-foreground-muted">Chart 1</p>
+        </div>
+        <div class="text-center">
+          <div class="w-full h-16 rounded-lg mb-2" style="background: oklch(0.65 0.22 145)"></div>
+          <p class="text-xs font-mono text-foreground-muted">Chart 2</p>
+        </div>
+        <div class="text-center">
+          <div class="w-full h-16 rounded-lg mb-2" style="background: oklch(0.70 0.18 35)"></div>
+          <p class="text-xs font-mono text-foreground-muted">Chart 3</p>
+        </div>
+        <div class="text-center">
+          <div class="w-full h-16 rounded-lg mb-2" style="background: oklch(0.68 0.24 320)"></div>
+          <p class="text-xs font-mono text-foreground-muted">Chart 4</p>
+        </div>
+        <div class="text-center">
+          <div class="w-full h-16 rounded-lg mb-2" style="background: oklch(0.65 0.20 200)"></div>
+          <p class="text-xs font-mono text-foreground-muted">Chart 5</p>
+        </div>
+        <div class="text-center">
+          <div class="w-full h-16 rounded-lg mb-2" style="background: oklch(0.72 0.18 75)"></div>
+          <p class="text-xs font-mono text-foreground-muted">Chart 6</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Semantic Colors -->
+    <section class="card mb-8">
+      <h2 class="font-display text-xl font-semibold mb-6">Semantic Colors</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <p class="text-sm font-medium mb-3">Success States</p>
+          <div class="space-y-2">
+            <span class="badge badge-success">Success</span>
+            <span class="badge badge-success">Complete</span>
+            <span class="badge badge-success">Active</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-medium mb-3">Warning States</p>
+          <div class="space-y-2">
+            <span class="badge badge-warning">Warning</span>
+            <span class="badge badge-warning">Pending</span>
+            <span class="badge badge-warning">Review</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-medium mb-3">Error States</p>
+          <div class="space-y-2">
+            <span class="badge badge-error">Error</span>
+            <span class="badge badge-error">Failed</span>
+            <span class="badge badge-error">Offline</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-medium mb-3">Info States</p>
+          <div class="space-y-2">
+            <span class="badge badge-info">Info</span>
+            <span class="badge badge-info">New</span>
+            <span class="badge badge-info">Updated</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="card mb-8">
+      <h2 class="font-display text-xl font-semibold mb-6">Button Styles</h2>
+      <div class="flex flex-wrap gap-4">
+        <button class="btn-primary">Primary Action</button>
+        <button class="btn-secondary">Secondary Action</button>
+        <button class="btn-primary" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <!-- Progress Bars -->
+    <section class="card mb-8">
+      <h2 class="font-display text-xl font-semibold mb-6">Progress Indicators</h2>
+      <div class="space-y-4">
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="text-sm">Revenue Goal</span>
+            <span class="text-sm font-mono">78%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 78%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="text-sm">User Growth</span>
+            <span class="text-sm font-mono">62%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 62%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="text-sm">Retention Rate</span>
+            <span class="text-sm font-mono">91%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 91%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Table -->
+    <section class="card mb-8">
+      <h2 class="font-display text-xl font-semibold mb-6">Data Table</h2>
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th>Status</th>
+              <th>Impressions</th>
+              <th>Clicks</th>
+              <th>CTR</th>
+              <th>Revenue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Summer Sale 2024</td>
+              <td><span class="badge badge-success">Active</span></td>
+              <td class="font-mono">1,245,832</td>
+              <td class="font-mono">84,521</td>
+              <td class="font-mono">6.78%</td>
+              <td class="font-mono">$124,532</td>
+            </tr>
+            <tr>
+              <td>Product Launch Q3</td>
+              <td><span class="badge badge-warning">Pending</span></td>
+              <td class="font-mono">542,191</td>
+              <td class="font-mono">32,847</td>
+              <td class="font-mono">6.06%</td>
+              <td class="font-mono">$67,891</td>
+            </tr>
+            <tr>
+              <td>Brand Awareness</td>
+              <td><span class="badge badge-error">Paused</span></td>
+              <td class="font-mono">892,344</td>
+              <td class="font-mono">28,456</td>
+              <td class="font-mono">3.19%</td>
+              <td class="font-mono">$34,567</td>
+            </tr>
+            <tr>
+              <td>Retargeting Campaign</td>
+              <td><span class="badge badge-success">Active</span></td>
+              <td class="font-mono">678,123</td>
+              <td class="font-mono">89,234</td>
+              <td class="font-mono">13.16%</td>
+              <td class="font-mono">$156,789</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Glass Effect -->
+    <section class="mb-8">
+      <h2 class="font-display text-xl font-semibold mb-6">Glass Effect (Modal/Overlay)</h2>
+      <div class="glass p-6 max-w-md">
+        <h3 class="font-semibold text-lg mb-2">Notification</h3>
+        <p class="text-foreground-muted mb-4">This is a glass-effect overlay with backdrop blur. Perfect for modals, tooltips, and floating panels.</p>
+        <button class="btn-primary text-sm">Action</button>
+      </div>
+    </section>
+
+    <!-- Color Reference -->
+    <section class="card">
+      <h2 class="font-display text-xl font-semibold mb-6">Color Reference (oklch values)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="font-medium mb-3 text-foreground-muted">Base Colors</h3>
+          <div class="space-y-2 font-mono text-xs">
+            <div class="flex justify-between"><span>background</span><span class="text-foreground-subtle">oklch(0.11 0.006 264.7)</span></div>
+            <div class="flex justify-between"><span>background-elevated</span><span class="text-foreground-subtle">oklch(0.14 0.007 264.7)</span></div>
+            <div class="flex justify-between"><span>foreground</span><span class="text-foreground-subtle">oklch(0.98 0 0)</span></div>
+            <div class="flex justify-between"><span>primary</span><span class="text-foreground-subtle">oklch(0.65 0.25 278)</span></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-medium mb-3 text-foreground-muted">Semantic Colors</h3>
+          <div class="space-y-2 font-mono text-xs">
+            <div class="flex justify-between"><span>success</span><span class="text-foreground-subtle">oklch(0.65 0.20 145)</span></div>
+            <div class="flex justify-between"><span>warning</span><span class="text-foreground-subtle">oklch(0.75 0.18 75)</span></div>
+            <div class="flex justify-between"><span>error</span><span class="text-foreground-subtle">oklch(0.60 0.22 25)</span></div>
+            <div class="flex justify-between"><span>info</span><span class="text-foreground-subtle">oklch(0.65 0.18 230)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>

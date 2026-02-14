@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - AI Customer Support Chatbot</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+        }
+        .card.featured {
+            border: 2px solid #007bff;
+            transform: scale(1.05);
+        }
+        .plan-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .plan-price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        .plan-price span {
+            font-size: 18px;
+            color: #666;
+        }
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        .features li:last-child {
+            border-bottom: none;
+        }
+        .button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #0056b3;
+        }
+        .badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .stars {
+            color: #ffc107;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Simple, Transparent Pricing</h1>
+            <p>Choose the perfect plan for your business needs</p>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="card">
+                <h2 class="plan-name">Basic</h2>
+                <div class="plan-price">$29<span>/month</span></div>
+                <ul class="features">
+                    <li>✅ Up to 3 customers</li>
+                    <li>✅ AI-powered responses</li>
+                    <li>✅ Basic analytics</li>
+                    <li>✅ Email support</li>
+                    <li>✅ Custom branding</li>
+                </ul>
+                <button class="button" onclick="subscribe('price_1OoX9vL2Z0Ymz2qfG9xQY6')">
+                    Start Free Trial
+                </button>
+            </div>
+
+            <div class="card featured">
+                <div class="badge">MOST POPULAR</div>
+                <h2 class="plan-name">Pro</h2>
+                <div class="plan-price">$49<span>/month</span></div>
+                <ul class="features">
+                    <li>✅ Unlimited customers</li>
+                    <li>✅ Advanced AI responses</li>
+                    <li>✅ Detailed analytics</li>
+                    <li>✅ Priority support</li>
+                    <li>✅ Custom integrations</li>
+                    <li>✅ API access</li>
+                </ul>
+                <button class="button" onclick="subscribe('price_1OoX9wL2Z0Ymz2qfG9xQY6')">
+                    Start Free Trial
+                </button>
+            </div>
+
+            <div class="card">
+                <h2 class="plan-name">Enterprise</h2>
+                <div class="plan-price">$99<span>/month</span></div>
+                <ul class="features">
+                    <li>✅ Everything in Pro</li>
+                    <li>✅ White-label solution</li>
+                    <li>✅ Custom AI training</li>
+                    <li>✅ Dedicated support</li>
+                    <li>✅ SLA guarantee</li>
+                    <li>✅ On-premise option</li>
+                </ul>
+                <button class="button" onclick="subscribe('price_1OoX9xL2Z0Ymz2qfG9xQY6')">
+                    Start Free Trial
+                </button>
+            </div>
+        </div>
+
+        <div class="testimonial">
+            <div class="stars">⭐⭐⭐⭐⭐⭐</div>
+            <h3>"Reduced our support tickets by 80%!"</h3>
+            <p>"The AI chatbot handles 80% of customer queries instantly. Our team can focus on complex issues while customers get instant responses 24/7."</p>
+            <p><strong>- Sarah Chen, CEO of TechStart</strong></p>
+        </div>
+
+        <div class="testimonial">
+            <div class="stars">⭐⭐⭐⭐⭐⭐</div>
+            <h3>"ROI in just 2 weeks"</h3>
+            <p>"We saved thousands in support costs and saw customer satisfaction increase by 45%. Best investment we made this year."</p>
+            <p><strong>- Mike Johnson, Operations Director</strong></p>
+        </div>
+    </div>
+
+    <script>
+        const stripe = Stripe('pk_test_51234567890abcdef'); // Test key - replace with live
+        
+        function subscribe(priceId) {
+            stripe.redirectToCheckout({
+                sessionId: '/create-checkout-session?priceId=' + priceId,
+            }).then(function(result) {
+                if (result.error) {
+                    alert(result.error.message);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Chatbot Pricing</title>
+<style>
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#667eea,#764ba2);padding:20px;margin:0}.container{max-width:1000px;margin:0 auto}.header{text-align:center;color:white;margin-bottom:50px}.header h1{font-size:2.5em;margin:0}.header p{font-size:1.2em;opacity:0.9}.billing{text-align:center;margin:30px 0}.toggle{background:rgba(255,255,255,0.2);border-radius:25px;display:inline-flex;padding:4px}.toggle button{background:transparent;border:none;padding:10px 20px;border-radius:20px;color:white;cursor:pointer;transition:all 0.3s}.toggle button.active{background:white;color:#667eea}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}.plan{background:white;border-radius:15px;padding:30px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,0.2);position:relative;transition:transform 0.3s}.plan:hover{transform:translateY(-5px)}.plan.popular{border:2px solid #667eea}.popular-badge{position:absolute;top:-15px;right:20px;background:#667eea;color:white;padding:5px 15px;border-radius:20px;font-size:0.8em}.plan h3{font-size:1.8em;color:#333;margin:0 0 10px}.price{font-size:2.5em;color:#667eea;font-weight:bold;margin:20px 0}.price span{font-size:0.4em;color:#666}.features{list-style:none;padding:0;margin:20px 0}.features li{padding:12px 0;border-bottom:1px solid #eee;text-align:left}.features li:last-child{border-bottom:none}.cta{background:#667eea;color:white;border:none;padding:15px 30px;border-radius:8px;font-size:1.1em;cursor:pointer;width:100%;transition:background 0.3s;margin-top:20px}.cta:hover{background:#5a67d8}.demo{background:white;border-radius:15px;padding:30px;margin-top:50px;box-shadow:0 8px 25px rgba(0,0,0,0.2)}.demo h2{text-align:center;color:#333;margin-bottom:30px}.chat{background:#f8f9fa;border-radius:10px;padding:20px;max-width:400px;margin:0 auto}.message{background:#e9ecef;border-radius:10px;padding:12px;margin:10px 0}.user{background:#667eea;color:white;margin-left:30px}.ai{margin-right:30px}.input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin-top:10px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>AI Chatbot Widget</h1>
+<p>Transform Your Customer Support with AI Technology</p>
+</div>
+
+<div class="billing">
+<div class="toggle">
+<button onclick="setBilling('monthly')" id="monthly-btn" class="active">Monthly</button>
+<button onclick="setBilling('annual')" id="annual-btn">Annual (Save 20%)</button>
+</div>
+</div>
+
+<div class="plans">
+<div class="plan">
+<h3>Basic</h3>
+<div class="price">$<span id="basic-price">29</span><span>/month</span></div>
+<ul class="features">
+<li>✓ 1,000 chat messages</li>
+<li>✓ Basic AI responses</li>
+<li>✓ Email support</li>
+<li>✓ 1 website</li>
+</ul>
+<button class="cta" onclick="subscribe('Basic',29)">Get Started</button>
+</div>
+
+<div class="plan popular">
+<div class="popular-badge">Most Popular</div>
+<h3>Pro</h3>
+<div class="price">$<span id="pro-price">49</span><span>/month</span></div>
+<ul class="features">
+<li>✓ 5,000 chat messages</li>
+<li>✓ Advanced AI responses</li>
+<li>✓ Priority support</li>
+<li>✓ 5 websites</li>
+<li>✓ Custom branding</li>
+</ul>
+<button class="cta" onclick="subscribe('Pro',49)">Get Started</button>
+</div>
+
+<div class="plan">
+<h3>Enterprise</h3>
+<div class="price">$<span id="enterprise-price">99</span><span>/month</span></div>
+<ul class="features">
+<li>✓ Unlimited messages</li>
+<li>✓ Premium AI responses</li>
+<li>✓ 24/7 phone support</li>
+<li>✓ Unlimited websites</li>
+<li>✓ API access</li>
+<li>✓ SLA guarantee</li>
+</ul>
+<button class="cta" onclick="subscribe('Enterprise',99)">Get Started</button>
+</div>
+</div>
+
+<div class="demo">
+<h2>Try It Out Yourself</h2>
+<div class="chat">
+<div class="message ai">Hi! I'm your AI assistant. How can I help you today?</div>
+<div class="message user">What can you do?</div>
+<div class="message ai">I provide 24/7 customer support, answer questions, and help your customers instantly with advanced AI technology. Perfect for businesses of all sizes!</div>
+<input type="text" class="input" placeholder="Type your message and press Enter..." onkeypress="handleChat(event)">
+</div>
+</div>
+</div>
+
+<script>
+let currentBilling='monthly';
+function setBilling(type){
+currentBilling=type;
+document.getElementById('monthly-btn').classList.toggle('active',type==='monthly');
+document.getElementById('annual-btn').classList.toggle('active',type==='annual');
+if(type==='annual'){
+document.getElementById('basic-price').textContent='23';
+document.getElementById('pro-price').textContent='39';
+document.getElementById('enterprise-price').textContent='79';
+}else{
+document.getElementById('basic-price').textContent='29';
+document.getElementById('pro-price').textContent='49';
+document.getElementById('enterprise-price').textContent='99';
+}}
+function subscribe(plan,price){
+const finalPrice=currentBilling==='annual'?Math.round(price*0.8):price;
+alert('🎉 Subscribing to '+plan+' plan for $'+finalPrice+'/'+(currentBilling==='annual'?'year':'month')+'!\n\nThank you for choosing AI Chatbot Widget!')}
+function handleChat(event){
+if(event.key==='Enter'){
+const input=event.target;
+const message=input.value.trim();
+if(message){
+const userDiv=document.createElement('div');
+userDiv.className='message user';
+userDiv.textContent=message;
+document.querySelector('.chat').appendChild(userDiv);
+setTimeout(()=>{
+const responses=["Great question! I can help with that.","Excellent choice! Let me explain more...","Thank you for asking! I offer comprehensive AI support.","I'd be happy to help with that feature.","Perfect! Here's what you need to know..."];
+const aiDiv=document.createElement('div');
+aiDiv.className='message ai';
+aiDiv.textContent=responses[Math.floor(Math.random()*responses.length)];
+document.querySelector('.chat').appendChild(aiDiv);
+},1000);
+input.value='';
+}}}
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuperDesign Demo - Modern UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --background: oklch(0.985 0 0);
+      --foreground: oklch(0.145 0 0);
+      --primary: oklch(0.45 0.15 264);
+      --primary-foreground: oklch(0.985 0 0);
+      --secondary: oklch(0.970 0 0);
+      --muted: oklch(0.950 0.005 264);
+      --muted-foreground: oklch(0.456 0 0);
+      --border: oklch(0.880 0 0);
+      --radius: 0.625rem;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      transition: all 150ms ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px oklch(0.45 0.15 264 / 0.3);
+    }
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    .card {
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: all 200ms ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px oklch(0 0 0 / 0.08);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 400ms ease-out forwards;
+    }
+    .delay-1 { animation-delay: 100ms; }
+    .delay-2 { animation-delay: 200ms; }
+    .delay-3 { animation-delay: 300ms; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-gray-200/60">
+    <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="palette" class="w-8 h-8" style="color: var(--primary)"></i>
+        <span class="font-bold text-xl">SuperDesign</span>
+      </div>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#features" class="text-gray-600 hover:text-gray-900 transition-colors">Features</a>
+        <a href="#about" class="text-gray-600 hover:text-gray-900 transition-colors">About</a>
+        <button class="btn-primary px-4 py-2 rounded-lg font-medium">Get Started</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="max-w-6xl mx-auto px-4 py-20 md:py-32">
+    <section class="text-center animate-fade-in">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+        Build Beautiful UIs Faster
+      </h1>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+        Expert frontend design guidelines with modern color systems, animations, and accessibility built in.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <button class="btn-primary px-8 py-3 rounded-lg font-medium text-lg">
+          Start Designing
+        </button>
+        <button class="px-8 py-3 rounded-lg font-medium text-gray-600 hover:bg-gray-100 transition-colors text-lg flex items-center gap-2">
+          <i data-lucide="github" class="w-5 h-5"></i>
+          View on GitHub
+        </button>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="mt-20 md:mt-32">
+      <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">Powerful Features</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="card p-6 animate-fade-in delay-1">
+          <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center mb-4">
+            <i data-lucide="layout" class="w-6 h-6 text-purple-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Modern Layouts</h3>
+          <p class="text-gray-600">Semantic HTML and responsive grid systems for any screen size.</p>
+        </article>
+
+        <article class="card p-6 animate-fade-in delay-2">
+          <div class="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center mb-4">
+            <i data-lucide="palette" class="w-6 h-6 text-blue-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Color Systems</h3>
+          <p class="text-gray-600">oklch() color definitions for accessible, beautiful themes.</p>
+        </article>
+
+        <article class="card p-6 animate-fade-in delay-3">
+          <div class="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center mb-4">
+            <i data-lucide="zap" class="w-6 h-6 text-green-600"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Micro-animations</h3>
+          <p class="text-gray-600">Subtle transitions that enhance user experience without distraction.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 mt-20 py-8">
+    <div class="max-w-6xl mx-auto px-4 text-center text-gray-600">
+      <p>Built with SuperDesign • Modern Frontend Guidelines</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

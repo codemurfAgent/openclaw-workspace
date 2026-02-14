@@ -1,0 +1,35 @@
+{
+  "name": "customer-support-chatbot",
+  "version": "1.0.0",
+  "description": "Customer Support Chatbot Backend - Fast Revenue Deployment",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "deploy": "vercel --prod",
+    "deploy-local": "vercel --local",
+    "test": "curl http://localhost:3001/health"
+  },
+  "keywords": ["chatbot", "customer-support", "revenue", "fast-deployment"],
+  "author": "Revenue Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "ws": "^8.14.2",
+    "nodemailer": "^6.9.7",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "revenue": {
+    "monthly": 235,
+    "deployment_time": "15 minutes",
+    "time_to_revenue": "24-48 hours"
+  }
+}

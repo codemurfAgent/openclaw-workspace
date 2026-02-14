@@ -1,0 +1,145 @@
+{
+  "comm-channel:c3670a86-28bb-4b53-b1f5-1f50cc138400": {
+    "origin": {
+      "label": "Chat with c3670a86-28bb-4b53-b1f5-1f50cc138400",
+      "provider": "communication-channel",
+      "surface": "communication-channel",
+      "chatType": "direct",
+      "from": "comm:c3670a86-28bb-4b53-b1f5-1f50cc138400",
+      "to": "agent",
+      "accountId": "main"
+    },
+    "sessionId": "ce440b88-9746-4296-930a-f25f347621d2",
+    "updatedAt": 1770658644659
+  },
+  "comm-channel:memu-bot": {
+    "origin": {
+      "label": "CEO - Project Work",
+      "provider": "communication-channel",
+      "surface": "communication-channel",
+      "chatType": "direct",
+      "from": "comm:memu-bot",
+      "to": "agent",
+      "accountId": "main"
+    },
+    "sessionId": "837a256c-2608-4f1b-ba18-0069c5a5df92",
+    "updatedAt": 1771053904873
+  },
+  "comm-channel:ceo": {
+    "origin": {
+      "label": "CEO - Project Work",
+      "provider": "communication-channel",
+      "surface": "communication-channel",
+      "chatType": "direct",
+      "from": "comm:ceo",
+      "to": "agent",
+      "accountId": "main"
+    },
+    "sessionId": "38e3f755-176f-4960-8fac-d56f8df4b374",
+    "updatedAt": 1770894538044
+  },
+  "comm-channel:system": {
+    "origin": {
+      "label": "Agent - Project Work",
+      "provider": "communication-channel",
+      "surface": "communication-channel",
+      "chatType": "direct",
+      "from": "comm:system",
+      "to": "agent",
+      "accountId": "main"
+    },
+    "sessionId": "21ec16df-bdbb-435f-99e2-f4c4929c2365",
+    "updatedAt": 1770999144625
+  },
+  "comm-channel:tester": {
+    "origin": {
+      "label": "Agent - Project Work",
+      "provider": "communication-channel",
+      "surface": "communication-channel",
+      "chatType": "direct",
+      "from": "comm:tester",
+      "to": "agent",
+      "accountId": "main"
+    },
+    "sessionId": "60030ff3-e920-4172-a2ba-af5b173deeb8",
+    "updatedAt": 1770955024265
+  },
+  "comm-channel:Amanda Torres": {
+    "origin": {
+      "label": "CEO - Project Work",
+      "provider": "communication-channel",
+      "surface": "communication-channel",
+      "chatType": "direct",
+      "from": "comm:Amanda Torres",
+      "to": "agent",
+      "accountId": "main"
+    },
+    "sessionId": "3d7e5030-ddb5-4b7a-bf03-5543ac5a1a40",
+    "updatedAt": 1770953916349
+  },
+  "comm-channel:test-user": {
+    "origin": {
+      "label": "Agent - Project Work",
+      "provider": "communication-channel",
+      "surface": "communication-channel",
+      "chatType": "direct",
+      "from": "comm:test-user",
+      "to": "agent",
+      "accountId": "main"
+    },
+    "sessionId": "e1f34ed7-ae76-4a12-82b4-fec9c49ed6c9",
+    "updatedAt": 1770969039898
+  },
+  "comm-channel:test-coordinator": {
+    "origin": {
+      "label": "Agent - Project Work",
+      "provider": "communication-channel",
+      "surface": "communication-channel",
+      "chatType": "direct",
+      "from": "comm:test-coordinator",
+      "to": "agent",
+      "accountId": "main"
+    },
+    "sessionId": "e4458d2f-7a64-4c73-88c8-7e6ee11de0f3",
+    "updatedAt": 1770969039474
+  },
+  "comm-channel:system-coordinator": {
+    "origin": {
+      "label": "Agent - Project Work",
+      "provider": "communication-channel",
+      "surface": "communication-channel",
+      "chatType": "direct",
+      "from": "comm:system-coordinator",
+      "to": "agent",
+      "accountId": "main"
+    },
+    "sessionId": "a037a01c-38a7-4e84-9409-ef869cc2c0ff",
+    "updatedAt": 1770996937383
+  },
+  "comm-channel:dashboard-user": {
+    "origin": {
+      "label": "Agent - Project Work",
+      "provider": "communication-channel",
+      "surface": "communication-channel",
+      "chatType": "direct",
+      "from": "comm:dashboard-user",
+      "to": "agent",
+      "accountId": "main"
+    },
+    "sessionId": "ea7619d6-7d16-4f68-aa7f-8756a2a3ea8f",
+    "updatedAt": 1771007449178
+  },
+  "comm-channel:test-dashboard-client": {
+    "origin": {
+      "label": "Agent - Project Work",
+      "provider": "communication-channel",
+      "surface": "communication-channel",
+      "chatType": "direct",
+      "from": "comm:test-dashboard-client",
+      "to": "agent",
+      "accountId": "main"
+    },
+    "sessionId": "44759a23-9ce7-4087-8a6d-495d1d9e1b7a",
+    "updatedAt": 1771002773189
+  }
+}

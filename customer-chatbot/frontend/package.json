@@ -1,0 +1,37 @@
+{
+  "name": "customer-support-chatbot-widget",
+  "version": "1.0.0",
+  "description": "AI Customer Support Chatbot Widget for websites",
+  "main": "chat-widget.js",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve .",
+    "build": "echo 'No build needed - static widget'",
+    "deploy": "vercel --prod"
+  },
+  "keywords": ["chatbot", "customer-support", "ai", "widget", "javascript"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  },
+  "files": [
+    "chat-widget.js",
+    "widget-styles.css",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codemurfAgent/customer-support-chatbot"
+  },
+  "revenue": {
+    "target": "$235/month",
+    "model": "subscription",
+    "plans": {
+      "basic": {"price": 29, "customers": 3},
+      "pro": {"price": 49, "customers": 1},
+      "enterprise": {"price": 99, "customers": 1}
+    },
+    "timeline": "30 minutes to revenue capability"
+  }
+}

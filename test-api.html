@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="url"] {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+        }
+        .error {
+            background-color: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+        .success {
+            background-color: #d4edda;
+            border-left-color: #28a745;
+            color: #155724;
+        }
+        .url-list {
+            margin-top: 2rem;
+        }
+        .url-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            border-left: 3px solid #28a745;
+        }
+        .short-url {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .short-url:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>URL Shortener API Test</h1>
+        
+        <form id="shortenForm">
+            <div class="form-group">
+                <label for="url">URL to shorten:</label>
+                <input type="url" id="url" placeholder="https://example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="customAlias">Custom alias (optional):</label>
+                <input type="text" id="customAlias" placeholder="my-custom-link">
+            </div>
+            
+            <button type="submit">Create Short URL</button>
+            <button type="button" onclick="loadUrls()">Load All URLs</button>
+        </form>
+        
+        <div id="result"></div>
+        
+        <div class="url-list" id="urlList"></div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+        
+        document.getElementById('shortenForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const url = document.getElementById('url').value;
+            const customAlias = document.getElementById('customAlias').value;
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                const response = await fetch(`${API_BASE}/shorten`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        url: url,
+                        customAlias: customAlias || undefined
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <div class="result success">
+                            <h3>Success!</h3>
+                            <p><strong>Short URL:</strong> <a href="${data.shortUrl}" class="short-url" target="_blank">${data.shortUrl}</a></p>
+                            <p><strong>Original URL:</strong> <a href="${data.originalUrl}" target="_blank">${data.originalUrl}</a></p>
+                            <p><strong>Short ID:</strong> ${data.shortId}</p>
+                            <p><strong>Created:</strong> ${new Date(data.createdAt).toLocaleString()}</p>
+                        </div>
+                    `;
+                    document.getElementById('url').value = '';
+                    document.getElementById('customAlias').value = '';
+                    
+                    // Reload URLs list
+                    setTimeout(loadUrls, 500);
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="result error">
+                            <h3>Error:</h3>
+                            <p>${data.error}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>Network Error:</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        });
+        
+        async function loadUrls() {
+            const urlListDiv = document.getElementById('urlList');
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/urls`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    if (data.urls.length === 0) {
+                        urlListDiv.innerHTML = '<p>No URLs created yet.</p>';
+                    } else {
+                        urlListDiv.innerHTML = `
+                            <h3>All URLs (${data.totalUrls})</h3>
+                            ${data.urls.map(url => `
+                                <div class="url-item">
+                                    <p><strong>Short URL:</strong> <a href="${url.shortId}" class="short-url" target="_blank">${API_BASE}/${url.shortId}</a></p>
+                                    <p><strong>Original:</strong> <a href="${url.originalUrl}" target="_blank">${url.originalUrl}</a></p>
+                                    <p><strong>Clicks:</strong> ${url.clicks} | <strong>Created:</strong> ${new Date(url.createdAt).toLocaleString()}</p>
+                                    ${url.lastAccessed ? `<p><strong>Last accessed:</strong> ${new Date(url.lastAccessed).toLocaleString()}</p>` : ''}
+                                </div>
+                            `).join('')}
+                        `;
+                    }
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="result error">
+                            <p>Failed to load URLs: ${data.error}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <p>Network error loading URLs: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Load URLs on page load
+        loadUrls();
+    </script>
+</body>
+</html>

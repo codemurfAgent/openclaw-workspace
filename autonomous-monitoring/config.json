@@ -1,0 +1,67 @@
+{
+  "monitoring": {
+    "enabled": true,
+    "scanIntervalMinutes": 15,
+    "projectPaths": [
+      "/home/node/.openclaw/workspace"
+    ],
+    "checkTypes": [
+      "errors",
+      "security",
+      "performance",
+      "tests"
+    ]
+  },
+  "agents": {
+    "eric": {
+      "role": "monitor",
+      "enabled": true,
+      "scanInterval": "15m",
+      "alertThreshold": 1,
+      "notifications": true
+    },
+    "alex": {
+      "role": "diagnostician",
+      "enabled": true,
+      "analysisTimeout": "5m",
+      "maxRetries": 3
+    },
+    "devin": {
+      "role": "fixer",
+      "enabled": true,
+      "requiresApproval": true,
+      "testChanges": true
+    },
+    "ben": {
+      "role": "approver",
+      "enabled": true,
+      "policyFile": "policy.json",
+      "autoApprove": {
+        "minor": true,
+        "documentation": true,
+        "tests": true
+      },
+      "manualApprove": {
+        "breaking": true,
+        "security": true,
+        "api": true
+      }
+    }
+  },
+  "policy": {
+    "maxFilesPerFix": 10,
+    "maxLinesChanged": 500,
+    "requireTests": true,
+    "requireDocumentation": false,
+    "disallowedPatterns": [
+      "TODO:",
+      "FIXME:",
+      "console.log"
+    ]
+  },
+  "deployment": {
+    "autoDeploy": false,
+    "requireApproval": true,
+    "reviewWindowHours": 4
+  }
+}

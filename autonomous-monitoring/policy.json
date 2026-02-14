@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-01-09",
+  "rules": {
+    "allowedChanges": {
+      "minor": {
+        "description": "Small fixes that don't affect functionality",
+        "maxFiles": 3,
+        "maxLines": 100,
+        "requiresTests": false,
+        "autoApprove": true
+      },
+      "documentation": {
+        "description": "Documentation-only changes",
+        "maxFiles": 5,
+        "requiresTests": false,
+        "autoApprove": true
+      },
+      "tests": {
+        "description": "Test additions or fixes",
+        "maxFiles": 10,
+        "requiresTests": true,
+        "autoApprove": true
+      }
+    },
+    "requiresManualReview": {
+      "breaking": {
+        "description": "Breaking changes to API or public interfaces",
+        "requiresTests": true,
+        "requiresDocumentation": true
+      },
+      "security": {
+        "description": "Security-related changes",
+        "requiresTests": true,
+        "requiresDocumentation": true
+      },
+      "api": {
+        "description": "API endpoint changes",
+        "requiresTests": true,
+        "requiresDocumentation": true
+      }
+    },
+    "prohibited": {
+      "patterns": [
+        "hardcoded credentials",
+        "secrets in code",
+        "disabled security checks"
+      ]
+    },
+    "codeQuality": {
+      "maxComplexity": 15,
+      "maxFunctionLength": 50,
+      "requireComments": "complex"
+    }
+  }
+}
